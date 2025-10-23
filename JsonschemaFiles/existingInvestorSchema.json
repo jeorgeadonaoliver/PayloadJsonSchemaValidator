@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema#",
+  "title": "ExistingInvestorOnboardingSchemaV1.0.4",
+  "type": "object",
+  "properties": {
+    "UniqueId": {
+      "type": "string",
+      "description": "A unique identifier for the application.",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "CompanyCode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "PortfolioNumber": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "Funds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FundCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "FundCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 25
+          },
+          "UnitClassCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "SettleAmount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "TradeReference": {
+            "type": "string",
+            "description": "A unique identifier for the trade."
+          },
+          "EffectiveDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date must be in ISO 8601 format and time must be exactly 00:00:00 (midnight). Example: 2025-07-24T00:00:00"
+          }
+        },
+        "required": [
+          "FundCount",
+          "FundCode",
+          "UnitClassCode",
+          "SettleAmount",
+          "TradeReference",
+          "EffectiveDate"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "UniqueId",
+    "CompanyCode",
+    "PortfolioNumber",
+    "Funds"
+  ],
+  "additionalProperties": false
+}

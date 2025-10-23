@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Trade",
+  "description": "A unique identifier for the application.",
+  "type": "object",
+  "properties": {
+    "applicationId": {
+      "type": "integer",
+      "description": "A unique identifier for the application."
+    },
+    "companyCode": {
+      "type": "string",
+      "description": "Company code."
+    },
+    "tradeIdentifier": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "A unique identifier for the trade."
+        }
+      },
+      "required": ["id"]
+    },
+    "tradeDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date must be in ISO 8601 format and time must be exactly 00:00 (midnight). Example: 2015-07-24T00:00:00"
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["Buy", "Sell"],
+      "description": "Direction of the trade."
+    },
+    "tradePrice": {
+      "type": "object",
+      "properties": {
+        "price": {
+          "type": "number",
+          "description": "Trade price."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency of the trade price."
+        }
+      },
+      "required": ["price", "currency"]
+    },
+    "tradeVolume": {
+      "type": "object",
+      "properties": {
+        "volume": {
+          "type": "number",
+          "description": "Trade volume."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of the trade volume."
+        }
+      },
+      "required": ["volume", "unit"]
+    }
+  },
+  "required": [
+    "applicationId",
+    "companyCode",
+    "tradeIdentifier",
+    "tradeDateTime",
+    "direction",
+    "tradePrice",
+    "tradeVolume"
+  ],
+  "additionalProperties": false

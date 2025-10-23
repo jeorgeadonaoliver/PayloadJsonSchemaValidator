@@ -1,0 +1,6 @@
+@Payload_JsonSchema_Validator_HostAddress = http://localhost:5041
+
+GET {{Payload_JsonSchema_Validator_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
